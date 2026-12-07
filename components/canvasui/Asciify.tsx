@@ -1,6 +1,9 @@
 "use client";
 
-import { shouldReduceMotion, subscribeMotionPreference } from "@/lib/motion-preference";
+import {
+  shouldReduceMotion,
+  subscribeMotionPreference,
+} from "@/lib/motion-preference";
 
 import {
   useEffect,
@@ -10,7 +13,10 @@ import {
   type ReactNode,
 } from "react";
 
-const canvasDimensionLimits = new WeakMap<WebGLRenderingContext | WebGL2RenderingContext, number>();
+const canvasDimensionLimits = new WeakMap<
+  WebGLRenderingContext | WebGL2RenderingContext,
+  number
+>();
 
 function getCanvasPixelRatio(
   element: HTMLElement,
@@ -72,7 +78,11 @@ function createCanvasResizeObserver(onResize: () => void) {
 }
 
 type HtmlInCanvasContext = CanvasRenderingContext2D & {
-  drawElementImage: (element: Element, x: number, y: number) => DOMMatrix | void;
+  drawElementImage: (
+    element: Element,
+    x: number,
+    y: number,
+  ) => DOMMatrix | void;
 };
 
 type HtmlInCanvasElement = HTMLCanvasElement & {
@@ -84,9 +94,11 @@ type HtmlInCanvasElement = HTMLCanvasElement & {
 
 function isHtmlInCanvasBlocked(): boolean {
   if (typeof navigator === "undefined") return false;
-  const platform = (navigator as Navigator & {
-    userAgentData?: { platform?: string };
-  }).userAgentData?.platform;
+  const platform = (
+    navigator as Navigator & {
+      userAgentData?: { platform?: string };
+    }
+  ).userAgentData?.platform;
   return platform === "Android" || /Android/i.test(navigator.userAgent);
 }
 
@@ -140,7 +152,11 @@ function drawHtmlInCanvas(
       context.fillRect(0, 0, source.width, source.height);
     }
   }
-  const transform = (context as HtmlInCanvasContext).drawElementImage(content, 0, 0);
+  const transform = (context as HtmlInCanvasContext).drawElementImage(
+    content,
+    0,
+    0,
+  );
   const canvas = source as HtmlInCanvasElement;
   if (transform && typeof canvas.updateElementGeometry === "function") {
     canvas.updateElementGeometry(content, { canvasTransform: transform });
@@ -593,9 +609,15 @@ function toOklab([r, g, b]: Rgb): Rgb {
   const lr = toLinear(r);
   const lg = toLinear(g);
   const lb = toLinear(b);
-  const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
-  const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
-  const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+  const l = Math.cbrt(
+    0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb,
+  );
+  const m = Math.cbrt(
+    0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb,
+  );
+  const s = Math.cbrt(
+    0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb,
+  );
   return [
     0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
     1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
@@ -651,14 +673,22 @@ export function buildAsciifyAtlas(
   fontFamily: string,
   cellHeight: number,
 ): AsciifyAtlas {
-  const glyphs = Array.from(characters.length ? characters : DEFAULTS.characters);
+  const glyphs = Array.from(
+    characters.length ? characters : DEFAULTS.characters,
+  );
   const height = Math.max(4, Math.round(cellHeight));
   const width = Math.max(3, Math.round(height * 0.62));
   const canvas = document.createElement("canvas");
   canvas.width = width * glyphs.length;
   canvas.height = height * 2;
   const ctx = canvas.getContext("2d");
-  if (!ctx) return { canvas, count: glyphs.length, cellWidth: width, cellHeight: height };
+  if (!ctx)
+    return {
+      canvas,
+      count: glyphs.length,
+      cellWidth: width,
+      cellHeight: height,
+    };
   const fontSize = height * 0.8;
   ctx.font = `500 ${fontSize}px ${fontFamily}`;
   ctx.textAlign = "center";
@@ -788,7 +818,8 @@ function initializeAsciify(
     gl!.linkProgram(program);
     gl!.deleteShader(fragmentShader);
     if (!gl!.getProgramParameter(program, gl!.LINK_STATUS)) {
-      const message = gl!.getProgramInfoLog(program) || "Unknown program link error";
+      const message =
+        gl!.getProgramInfoLog(program) || "Unknown program link error";
       gl!.deleteProgram(program);
       throw new Error(message);
     }
@@ -897,7 +928,11 @@ function initializeAsciify(
     const key = `${config.characters}|${config.fontFamily}|${height}`;
     if (key === atlasKey) return;
     atlasKey = key;
-    const atlas = buildAsciifyAtlas(config.characters, config.fontFamily, height);
+    const atlas = buildAsciifyAtlas(
+      config.characters,
+      config.fontFamily,
+      height,
+    );
     cellWidth = atlas.cellWidth;
     cellHeight = atlas.cellHeight;
     glyphCount = atlas.count;
@@ -965,7 +1000,6 @@ function initializeAsciify(
   let maskTimer = 0;
   let maskStamp = 0;
 
-
   function buildTextMask() {
     if (!maskCtx || !content) return;
     const bounds = output.getBoundingClientRect();
@@ -984,7 +1018,8 @@ function initializeAsciify(
       {
         acceptNode(node) {
           if (node.nodeType === Node.TEXT_NODE) return NodeFilter.FILTER_ACCEPT;
-          if (node === output || node === source) return NodeFilter.FILTER_REJECT;
+          if (node === output || node === source)
+            return NodeFilter.FILTER_REJECT;
           const r = (node as Element).getBoundingClientRect();
           if (r.width === 0 && r.height === 0) return NodeFilter.FILTER_SKIP;
           const outside =
@@ -1145,7 +1180,11 @@ function initializeAsciify(
   let elapsed = 0;
   let frameIndex = 0;
 
-  function bindTexture(unit: number, texture: WebGLTexture, location?: WebGLUniformLocation) {
+  function bindTexture(
+    unit: number,
+    texture: WebGLTexture,
+    location?: WebGLUniformLocation,
+  ) {
     gl!.activeTexture(gl!.TEXTURE0 + unit);
     gl!.bindTexture(gl!.TEXTURE_2D, texture);
     if (location) gl!.uniform1i(location, unit);
@@ -1308,8 +1347,7 @@ function initializeAsciify(
     prune(now / 1000);
     const following = advanceTrail(delta, now / 1000);
     const ambient = clamp01(config.ambient) > 0 && !reducedMotion;
-    const busy =
-      trail.length > 0 || clicks.length > 0 || ambient || following;
+    const busy = trail.length > 0 || clicks.length > 0 || ambient || following;
     render();
     if (!busy && !contentDirty && !maskDirty) {
       running = false;
@@ -1335,7 +1373,8 @@ function initializeAsciify(
     pointer.y += (pointer.ty - pointer.y) * follow;
     const spacing = Math.max(config.cellSize * 0.6, 4);
     const moved = Math.hypot(pointer.x - pointer.sx, pointer.y - pointer.sy);
-    const following = Math.hypot(pointer.tx - pointer.x, pointer.ty - pointer.y) > 0.5;
+    const following =
+      Math.hypot(pointer.tx - pointer.x, pointer.ty - pointer.y) > 0.5;
     if (!pointer.fresh && moved < spacing) return following;
     const step = Math.max(delta, 1 / 240);
     const vx = (pointer.x - fromX) / step;
@@ -1552,7 +1591,10 @@ function initializeAsciify(
       document.fonts?.removeEventListener("loadingdone", onFontsLoaded);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
-      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
+      document.documentElement.removeEventListener(
+        "pointerleave",
+        onPointerLeave,
+      );
       window.removeEventListener("scroll", scheduleTextMask, { capture: true });
       maskObserver.disconnect();
       for (const target of [field, cells, haloA, haloB]) {
@@ -1682,6 +1724,5 @@ export function Asciify({
     </div>
   );
 }
-
 
 export default Asciify;

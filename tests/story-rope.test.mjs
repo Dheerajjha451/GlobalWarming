@@ -1,10 +1,14 @@
-import assert from 'node:assert/strict';
-import test from 'node:test';
-import { buildStoryRope, pinStage, ropeProgress } from '../lib/story-rope.ts';
+import assert from "node:assert/strict";
+import test from "node:test";
+import { buildStoryRope, pinStage, ropeProgress } from "../lib/story-rope.ts";
 
 for (const narrow of [false, true]) {
   test(`rope draws one turn per pin with continuous scroll intervals (narrow=${narrow})`, () => {
-    const pins = [{ x: 120, y: 100 }, { x: narrow ? 120 : 700, y: 490 }, { x: 120, y: 880 }];
+    const pins = [
+      { x: 120, y: 100 },
+      { x: narrow ? 120 : 700, y: 490 },
+      { x: 120, y: 880 },
+    ];
     const sections = buildStoryRope(pins, narrow);
     assert.equal(sections.length, pins.length * 2);
     for (let i = 0; i < sections.length; i++) {
@@ -14,7 +18,10 @@ for (const narrow of [false, true]) {
       assert.equal(ropeProgress(part.end + 1, part.start, part.end), 1);
       if (part.nailIndex === undefined) continue;
       const pin = pins[part.nailIndex];
-      const curves = part.path.split(' C ').slice(1).map(segment => segment.split(' ').map(Number));
+      const curves = part.path
+        .split(" C ")
+        .slice(1)
+        .map((segment) => segment.split(" ").map(Number));
       assert.equal(curves.length, 4);
       const entry = `${pin.x} ${pin.y - 7.5}`;
       const isEnd = part.nailIndex === 0 || part.nailIndex === pins.length - 1;
@@ -32,18 +39,19 @@ for (const narrow of [false, true]) {
         assert.equal(exit, entry);
         assert.equal(i, sections.length - 1);
       }
-      if (sections[i + 1]) assert.ok(sections[i + 1].path.startsWith(`M ${exit} `));
+      if (sections[i + 1])
+        assert.ok(sections[i + 1].path.startsWith(`M ${exit} `));
     }
   });
 }
 
-test('the print and nail each arrive once across reverse scrolling and new layout measurements', () => {
+test("the print and nail each arrive once across reverse scrolling and new layout measurements", () => {
   let stage = pinStage(0, 150);
-  assert.equal(stage, 'pending');
+  assert.equal(stage, "pending");
   stage = pinStage(90, 150, stage);
-  assert.equal(stage, 'print');
-  assert.equal(pinStage(5, 250, stage), 'print');
+  assert.equal(stage, "print");
+  assert.equal(pinStage(5, 250, stage), "print");
   stage = pinStage(135, 150, stage);
-  assert.equal(stage, 'pinned');
-  assert.equal(pinStage(-800, 500, stage), 'pinned');
+  assert.equal(stage, "pinned");
+  assert.equal(pinStage(-800, 500, stage), "pinned");
 });

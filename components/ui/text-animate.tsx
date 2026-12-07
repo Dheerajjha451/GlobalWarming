@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { useReducedMotion } from "@/hooks/useReducedMotion"
-import { FC, useRef } from "react"
-import { HTMLMotionProps, motion, useInView } from "motion/react"
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { FC, useRef } from "react";
+import { HTMLMotionProps, motion, useInView } from "motion/react";
 
 type AnimationType =
   | "fadeIn"
@@ -12,13 +12,13 @@ type AnimationType =
   | "rollIn"
   | "whipIn"
   | "whipInUp"
-  | "calmInUp"
+  | "calmInUp";
 
 interface Props extends HTMLMotionProps<"div"> {
-  text: string
-  type?: AnimationType
-  delay?: number
-  duration?: number
+  text: string;
+  type?: AnimationType;
+  delay?: number;
+  duration?: number;
 }
 
 const animationVariants = {
@@ -196,17 +196,17 @@ const animationVariants = {
       },
     },
   },
-}
+};
 
 const TextAnimate: FC<Props> = ({
   text,
   type = "whipInUp",
   ...props
 }: Props) => {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true })
-  const reducedMotion = useReducedMotion()
-  const { container, child } = animationVariants[type]
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+  const reducedMotion = useReducedMotion();
+  const { container, child } = animationVariants[type];
 
   if (type === "rollIn" || type === "whipIn") {
     return (
@@ -238,13 +238,13 @@ const TextAnimate: FC<Props> = ({
                   >
                     {character}
                   </motion.span>
-                )
+                );
               })}
             </motion.span>
-          )
+          );
         })}
       </h2>
-    )
+    );
   }
 
   return (
@@ -259,14 +259,26 @@ const TextAnimate: FC<Props> = ({
       {...props}
     >
       {text.split(" ").map((word, wordIndex) => (
-        <span className="text-animate-word" aria-hidden="true" key={`${word}-${wordIndex}`}>
-          {Array.from(word).map((letter, index) => <motion.span key={index} variants={child} style={{ display: "inline-block" }}>{letter}</motion.span>)}
+        <span
+          className="text-animate-word"
+          aria-hidden="true"
+          key={`${word}-${wordIndex}`}
+        >
+          {Array.from(word).map((letter, index) => (
+            <motion.span
+              key={index}
+              variants={child}
+              style={{ display: "inline-block" }}
+            >
+              {letter}
+            </motion.span>
+          ))}
           {"\u00A0"}
         </span>
       ))}
     </motion.h2>
-  )
-}
+  );
+};
 
-export { TextAnimate }
-export default TextAnimate
+export { TextAnimate };
+export default TextAnimate;

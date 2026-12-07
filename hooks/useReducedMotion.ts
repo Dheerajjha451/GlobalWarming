@@ -1,8 +1,15 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { shouldReduceMotion, subscribeMotionPreference } from "@/lib/motion-preference";
+import {
+  shouldReduceMotion,
+  subscribeMotionPreference,
+} from "@/lib/motion-preference";
 
 export function useReducedMotion() {
-  return useSyncExternalStore(subscribeMotionPreference, shouldReduceMotion, () => false);
+  return useSyncExternalStore(
+    subscribeMotionPreference,
+    shouldReduceMotion,
+    () => false,
+  );
 }

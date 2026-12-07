@@ -5,10 +5,18 @@ import type { ClimateLens } from "@/types/climate-scenario";
 import { drawWeatherHover } from "@/lib/weather-hover";
 import { drawValleyWeather } from "@/lib/valley-weather";
 
-export function ValleyWeather({ lens, intensity }: { lens: ClimateLens; intensity: number }) {
+export function ValleyWeather({
+  lens,
+  intensity,
+}: {
+  lens: ClimateLens;
+  intensity: number;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const intensityRef = useRef(intensity);
-  useEffect(() => { intensityRef.current = intensity; }, [intensity]);
+  useEffect(() => {
+    intensityRef.current = intensity;
+  }, [intensity]);
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
@@ -35,15 +43,32 @@ export function ValleyWeather({ lens, intensity }: { lens: ClimateLens; intensit
       last = time;
       const active = stage?.dataset.pointerActive === "true";
       if (active) {
-        cursor.x = width * parseFloat(stage.style.getPropertyValue("--pointer-x")) / 100;
-        cursor.y = height * parseFloat(stage.style.getPropertyValue("--pointer-y")) / 100;
+        cursor.x =
+          (width * parseFloat(stage.style.getPropertyValue("--pointer-x"))) /
+          100;
+        cursor.y =
+          (height * parseFloat(stage.style.getPropertyValue("--pointer-y"))) /
+          100;
       }
       cursor.strength += ((active ? 1 : 0) - cursor.strength) * 0.24;
-      drawValleyWeather(ctx!, width, height, time / 1000, lens, intensityRef.current, active ? cursor.x / width : 0.5);
+      drawValleyWeather(
+        ctx!,
+        width,
+        height,
+        time / 1000,
+        lens,
+        intensityRef.current,
+        active ? cursor.x / width : 0.5,
+      );
       drawWeatherHover(ctx!, lens, cursor, time / 1000, intensityRef.current);
     }
     frame = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(frame); size.disconnect(); };
+    return () => {
+      cancelAnimationFrame(frame);
+      size.disconnect();
+    };
   }, [lens]);
-  return <canvas className="valley-weather" ref={canvasRef} aria-hidden="true" />;
+  return (
+    <canvas className="valley-weather" ref={canvasRef} aria-hidden="true" />
+  );
 }

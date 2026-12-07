@@ -1,76 +1,282 @@
-.valley-layers, .heat-refraction, .valley-weather { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.climate-stage .climate-stage-dry { background-image: var(--scenario-image); }
-.climate-stage[data-lens='rain'] .climate-stage-dry { opacity: calc(.12 + .88 * var(--dryness)); }
-.valley-weather { z-index: 3; }
+.valley-layers,
+.heat-refraction,
+.valley-weather {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.climate-stage .climate-stage-dry {
+  background-image: var(--scenario-image);
+}
+.climate-stage[data-lens="rain"] .climate-stage-dry {
+  opacity: calc(0.12 + 0.88 * var(--dryness));
+}
+.valley-weather {
+  z-index: 3;
+}
 .heat-refraction {
-  opacity: calc(.38 + .52 * var(--dryness));
+  opacity: calc(0.38 + 0.52 * var(--dryness));
   mask-image: linear-gradient(transparent 30%, #000 52%, transparent 90%);
   overflow: hidden;
 }
-.heat-refraction .valley-layers { filter: url('#valley-heat-haze'); transform-origin: center bottom; animation: heat-rises 3s ease-in-out infinite alternate; }
-@keyframes heat-rises { from { transform: translateY(1px) scale(1.005); } to { transform: translateY(-4px) scale(1.012); } }
-.climate-stage .climate-effect-rain, .climate-stage .climate-effect-heat { display: none; }
-.climate-stage[data-lens='rain']::before, .climate-stage[data-lens='forest']::before, .climate-stage[data-lens='heat']::before { display: none; }
-.climate-stage::after { z-index: 3; background: linear-gradient(0deg, rgba(10,27,18,.84), transparent 34%); }
-.valley-caption { position: absolute; z-index: 4; inset: auto clamp(18px, 3vw, 36px) 24px; display: grid; gap: 7px; color: white; pointer-events: none; }
-.valley-caption small { font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-.valley-caption strong { max-width: 30ch; font-weight: 550; font-size: clamp(18px, 2vw, 27px); line-height: 1.15; text-wrap: balance; }
-.landscape-footer .footer-landscape::before { display: none; }
-.landscape-footer .footer-top { max-width: none; background: linear-gradient(to bottom, rgba(12,34,24,.85), rgba(12,34,24,.66) 68%, transparent); }
-.landscape-footer .footer-bottom { text-shadow: 0 1px 4px #082216, 0 0 10px #082216; }
+.heat-refraction .valley-layers {
+  filter: url("#valley-heat-haze");
+  transform-origin: center bottom;
+  animation: heat-rises 3s ease-in-out infinite alternate;
+}
+@keyframes heat-rises {
+  from {
+    transform: translateY(1px) scale(1.005);
+  }
+  to {
+    transform: translateY(-4px) scale(1.012);
+  }
+}
+.climate-stage .climate-effect-rain,
+.climate-stage .climate-effect-heat {
+  display: none;
+}
+.climate-stage[data-lens="rain"]::before,
+.climate-stage[data-lens="forest"]::before,
+.climate-stage[data-lens="heat"]::before {
+  display: none;
+}
+.climate-stage::after {
+  z-index: 3;
+  background: linear-gradient(0deg, rgba(10, 27, 18, 0.84), transparent 34%);
+}
+.valley-caption {
+  position: absolute;
+  z-index: 4;
+  inset: auto clamp(18px, 3vw, 36px) 24px;
+  display: grid;
+  gap: 7px;
+  color: white;
+  pointer-events: none;
+}
+.valley-caption small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.valley-caption strong {
+  max-width: 30ch;
+  font-weight: 550;
+  font-size: clamp(18px, 2vw, 27px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.landscape-footer .footer-landscape::before {
+  display: none;
+}
+.landscape-footer .footer-top {
+  max-width: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 34, 24, 0.85),
+    rgba(12, 34, 24, 0.66) 68%,
+    transparent
+  );
+}
+.landscape-footer .footer-bottom {
+  text-shadow:
+    0 1px 4px #082216,
+    0 0 10px #082216;
+}
 .valley-evening {
   --sunset-duration: 8s;
-  position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
 }
-.sunset-trigger { position: absolute; top: 62%; width: 100%; height: 1px; }
+.sunset-trigger {
+  position: absolute;
+  top: 62%;
+  width: 100%;
+  height: 1px;
+}
 .dusk-landscape {
-  position: absolute; inset: 0; background: url('/images/valley-dusk.webp') center / cover no-repeat; opacity: 0;
+  position: absolute;
+  inset: 0;
+  background: url("/images/valley-dusk.webp") center / cover no-repeat;
+  opacity: 0;
   mask-image: linear-gradient(to bottom right, #0002, #0008 46%, #000 73%);
 }
 .hillside-shadow {
-  position: absolute; inset: 0;
+  position: absolute;
+  inset: 0;
   /* The first 40% of the gradient is fully clear, including the entire first frame. */
-  background-image: linear-gradient(to bottom right, transparent 40%, rgb(31 50 63 / .16) 47%, rgb(21 40 48 / .42) 54%, rgb(14 32 40 / .55) 65%);
-  background-size: 250% 250%; background-position: 0% 0%; background-repeat: no-repeat;
+  background-image: linear-gradient(
+    to bottom right,
+    transparent 40%,
+    rgb(31 50 63 / 0.16) 47%,
+    rgb(21 40 48 / 0.42) 54%,
+    rgb(14 32 40 / 0.55) 65%
+  );
+  background-size: 250% 250%;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
 }
 .valley-evening::after {
-  content: ''; position: absolute; inset: 0; opacity: 0; mix-blend-mode: soft-light;
-  background: radial-gradient(ellipse at 24% 30%, #ffc479 4%, #f9a17866 32%, transparent 61%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(
+    ellipse at 24% 30%,
+    #ffc479 4%,
+    #f9a17866 32%,
+    transparent 61%
+  );
 }
-.valley-evening .landscape-light { opacity: 0; }
-.valley-evening[data-sunset='playing'] .hillside-shadow { animation: shadow-uphill var(--sunset-duration) cubic-bezier(.25,.42,.26,1) .4s both; }
-.valley-evening[data-sunset='playing'] .dusk-landscape { animation: dusk-settle var(--sunset-duration) ease-in-out .4s both; }
-.valley-evening[data-sunset='playing']::after { animation: last-sunlight var(--sunset-duration) ease-in-out .4s both; }
-.valley-evening[data-sunset='playing'] .landscape-light { animation: daylight-settle var(--sunset-duration) ease-out .4s both; }
-@keyframes shadow-uphill { from { background-position: 0% 0%; } to { background-position: 54% 54%; } }
-@keyframes dusk-settle { 0%, 14% { opacity: 0; } 60% { opacity: .3; } 100% { opacity: .85; } }
-@keyframes last-sunlight { from { opacity: 0; } 42% { opacity: .66; } to { opacity: .32; } }
-@keyframes daylight-settle { 0%, 30% { opacity: 0; } 100% { opacity: .17; } }
+.valley-evening .landscape-light {
+  opacity: 0;
+}
+.valley-evening[data-sunset="playing"] .hillside-shadow {
+  animation: shadow-uphill var(--sunset-duration)
+    cubic-bezier(0.25, 0.42, 0.26, 1) 0.4s both;
+}
+.valley-evening[data-sunset="playing"] .dusk-landscape {
+  animation: dusk-settle var(--sunset-duration) ease-in-out 0.4s both;
+}
+.valley-evening[data-sunset="playing"]::after {
+  animation: last-sunlight var(--sunset-duration) ease-in-out 0.4s both;
+}
+.valley-evening[data-sunset="playing"] .landscape-light {
+  animation: daylight-settle var(--sunset-duration) ease-out 0.4s both;
+}
+@keyframes shadow-uphill {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 54% 54%;
+  }
+}
+@keyframes dusk-settle {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.85;
+  }
+}
+@keyframes last-sunlight {
+  from {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.66;
+  }
+  to {
+    opacity: 0.32;
+  }
+}
+@keyframes daylight-settle {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.17;
+  }
+}
 /* The source links sit in the bright sky while the valley below enters dusk. */
-.landscape-footer .footer-top { background: linear-gradient(to bottom, #faf8e9f5, #faf8e9eb 73%, transparent); }
-.landscape-footer .footer-top a, .landscape-footer .footer-top .brand,
+.landscape-footer .footer-top {
+  background: linear-gradient(to bottom, #faf8e9f5, #faf8e9eb 73%, transparent);
+}
+.landscape-footer .footer-top a,
+.landscape-footer .footer-top .brand,
 .landscape-footer .footer-top .brand > span:not(.brand-mark),
 .landscape-footer .footer-top > div:first-child p,
-.landscape-footer .footer-top > div:not(:first-child) span { color: #17392c; }
-.landscape-footer .brand-mark, .landscape-footer .brand-mark::before, .landscape-footer .brand-mark::after { border-color: #17392c; }
-.climate-stage[data-pointer-active='true'] .heat-refraction { opacity: 1; mask-image: radial-gradient(ellipse 110px 95px at var(--pointer-x) var(--pointer-y), black 35%, transparent 100%), linear-gradient(transparent 35%, #000b 57%, transparent 93%); }
+.landscape-footer .footer-top > div:not(:first-child) span {
+  color: #17392c;
+}
+.landscape-footer .brand-mark,
+.landscape-footer .brand-mark::before,
+.landscape-footer .brand-mark::after {
+  border-color: #17392c;
+}
+.climate-stage[data-pointer-active="true"] .heat-refraction {
+  opacity: 1;
+  mask-image:
+    radial-gradient(
+      ellipse 110px 95px at var(--pointer-x) var(--pointer-y),
+      black 35%,
+      transparent 100%
+    ),
+    linear-gradient(transparent 35%, #000b 57%, transparent 93%);
+}
 /* Move the scan through the mask while keeping its painted box inside the canvas. */
-.climate-stage[data-lens='signal'] { --asciify-content-overflow: clip; min-width: 0; overflow: clip; }
+.climate-stage[data-lens="signal"] {
+  --asciify-content-overflow: clip;
+  min-width: 0;
+  overflow: clip;
+}
 .climate-effect-signal {
   inset: 0;
-  background: repeating-linear-gradient(0deg, transparent 0 8px, #f4dfbc30 9px, transparent 10px);
-  mask-image: linear-gradient(0deg, transparent 34%, black 50%, transparent 66%);
-  mask-size: 100% 220%; mask-repeat: no-repeat;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 8px,
+    #f4dfbc30 9px,
+    transparent 10px
+  );
+  mask-image: linear-gradient(
+    0deg,
+    transparent 34%,
+    black 50%,
+    transparent 66%
+  );
+  mask-size: 100% 220%;
+  mask-repeat: no-repeat;
   animation: valley-scan 5s linear infinite;
 }
-@keyframes valley-scan { from { mask-position: center bottom; } to { mask-position: center top; } }
-.scenario-hover-view {
-  position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: var(--scenario-image) center / cover no-repeat;
-  mask-image: radial-gradient(ellipse 135px 105px at var(--pointer-x) var(--pointer-y), #000 30%, transparent 100%);
-  opacity: 0; transition: opacity .28s ease;
+@keyframes valley-scan {
+  from {
+    mask-position: center bottom;
+  }
+  to {
+    mask-position: center top;
+  }
 }
-.climate-stage[data-pointer-active='true'] .scenario-hover-view { opacity: .85; }
-.climate-stage[data-lens='rain'] .scenario-hover-view { mix-blend-mode: soft-light; }
-.climate-stage[data-lens='heat'] .scenario-hover-view { filter: saturate(1.25) sepia(.15); }
-.climate-stage[data-lens='signal']::before { background: repeating-linear-gradient(0deg, transparent 0 5px, #ffe5ad9c 6px, transparent 8px); }
+.scenario-hover-view {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--scenario-image) center / cover no-repeat;
+  mask-image: radial-gradient(
+    ellipse 135px 105px at var(--pointer-x) var(--pointer-y),
+    #000 30%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.climate-stage[data-pointer-active="true"] .scenario-hover-view {
+  opacity: 0.85;
+}
+.climate-stage[data-lens="rain"] .scenario-hover-view {
+  mix-blend-mode: soft-light;
+}
+.climate-stage[data-lens="heat"] .scenario-hover-view {
+  filter: saturate(1.25) sepia(0.15);
+}
+.climate-stage[data-lens="signal"]::before {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 5px,
+    #ffe5ad9c 6px,
+    transparent 8px
+  );
+}

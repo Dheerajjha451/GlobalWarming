@@ -13,14 +13,26 @@ export function HandwrittenAccent() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     if (!ref.current) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) =>
+      setVisible(entry.isIntersecting),
+    );
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
-  return <div className="handwritten-accent" ref={ref}>
-    {visible && !reduced ? <TegakiRenderer font={bundle} reducedMotion="never"
-      time={{ mode: "uncontrolled", speed: 1.5, loop: true }} timing={{ glyphGap: 0.02, wordGap: 0.2 }}>
-      {phrase}
-    </TegakiRenderer> : phrase}
-  </div>;
+  return (
+    <div className="handwritten-accent" ref={ref}>
+      {visible && !reduced ? (
+        <TegakiRenderer
+          font={bundle}
+          reducedMotion="never"
+          time={{ mode: "uncontrolled", speed: 1.5, loop: true }}
+          timing={{ glyphGap: 0.02, wordGap: 0.2 }}
+        >
+          {phrase}
+        </TegakiRenderer>
+      ) : (
+        phrase
+      )}
+    </div>
+  );
 }

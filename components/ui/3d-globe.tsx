@@ -275,7 +275,9 @@ function RotatingGlobe({
     config.bumpMapUrl,
   ]);
 
-  React.useEffect(() => { onReady?.(); }, [onReady]);
+  React.useEffect(() => {
+    onReady?.();
+  }, [onReady]);
 
   // Configure textures
   useMemo(() => {
@@ -410,7 +412,13 @@ interface SceneProps {
   onMarkerHover?: (marker: GlobeMarker | null) => void;
 }
 
-function Scene({ markers, config, onMarkerClick, onMarkerHover, onReady }: SceneProps) {
+function Scene({
+  markers,
+  config,
+  onMarkerClick,
+  onMarkerHover,
+  onReady,
+}: SceneProps) {
   const { camera } = useThree();
 
   // Set initial camera position (pulled back to accommodate markers)

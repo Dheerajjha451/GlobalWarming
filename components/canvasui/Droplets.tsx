@@ -1,6 +1,9 @@
 "use client";
 
-import { shouldReduceMotion, subscribeMotionPreference } from "@/lib/motion-preference";
+import {
+  shouldReduceMotion,
+  subscribeMotionPreference,
+} from "@/lib/motion-preference";
 
 import {
   useEffect,
@@ -10,7 +13,10 @@ import {
   type ReactNode,
 } from "react";
 
-const canvasDimensionLimits = new WeakMap<WebGLRenderingContext | WebGL2RenderingContext, number>();
+const canvasDimensionLimits = new WeakMap<
+  WebGLRenderingContext | WebGL2RenderingContext,
+  number
+>();
 
 function getCanvasPixelRatio(
   element: HTMLElement,
@@ -72,7 +78,11 @@ function createCanvasResizeObserver(onResize: () => void) {
 }
 
 type HtmlInCanvasContext = CanvasRenderingContext2D & {
-  drawElementImage: (element: Element, x: number, y: number) => DOMMatrix | void;
+  drawElementImage: (
+    element: Element,
+    x: number,
+    y: number,
+  ) => DOMMatrix | void;
 };
 
 type HtmlInCanvasElement = HTMLCanvasElement & {
@@ -84,9 +94,11 @@ type HtmlInCanvasElement = HTMLCanvasElement & {
 
 function isHtmlInCanvasBlocked(): boolean {
   if (typeof navigator === "undefined") return false;
-  const platform = (navigator as Navigator & {
-    userAgentData?: { platform?: string };
-  }).userAgentData?.platform;
+  const platform = (
+    navigator as Navigator & {
+      userAgentData?: { platform?: string };
+    }
+  ).userAgentData?.platform;
   return platform === "Android" || /Android/i.test(navigator.userAgent);
 }
 
@@ -140,7 +152,11 @@ function drawHtmlInCanvas(
       context.fillRect(0, 0, source.width, source.height);
     }
   }
-  const transform = (context as HtmlInCanvasContext).drawElementImage(content, 0, 0);
+  const transform = (context as HtmlInCanvasContext).drawElementImage(
+    content,
+    0,
+    0,
+  );
   const canvas = source as HtmlInCanvasElement;
   if (transform && typeof canvas.updateElementGeometry === "function") {
     canvas.updateElementGeometry(content, { canvasTransform: transform });
@@ -907,8 +923,12 @@ export function createDroplets(
     pointer.seen = false;
   }
 
-  listenTarget.addEventListener("pointermove", onPointerMove, { passive: true });
-  listenTarget.addEventListener("pointerleave", onPointerLeave, { passive: true });
+  listenTarget.addEventListener("pointermove", onPointerMove, {
+    passive: true,
+  });
+  listenTarget.addEventListener("pointerleave", onPointerLeave, {
+    passive: true,
+  });
   content.addEventListener("scroll", start, { passive: true });
 
   return {
@@ -1055,6 +1075,5 @@ export function Droplets({
     </div>
   );
 }
-
 
 export default Droplets;

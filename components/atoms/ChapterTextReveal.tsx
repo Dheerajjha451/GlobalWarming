@@ -7,14 +7,24 @@ export function ChapterTextReveal({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const copy = ref.current;
     if (!copy || copy.getBoundingClientRect().bottom <= 0) return;
-    copy.dataset.reveal = 'pending';
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      copy.dataset.reveal = 'entered';
-      observer.disconnect();
-    }, { threshold: 0.12 });
+    copy.dataset.reveal = "pending";
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        copy.dataset.reveal = "entered";
+        observer.disconnect();
+      },
+      { threshold: 0.12 },
+    );
     observer.observe(copy);
-    return () => { observer.disconnect(); delete copy.dataset.reveal; };
+    return () => {
+      observer.disconnect();
+      delete copy.dataset.reveal;
+    };
   }, []);
-  return <div ref={ref} className="story-chapter-copy">{children}</div>;
+  return (
+    <div ref={ref} className="story-chapter-copy">
+      {children}
+    </div>
+  );
 }

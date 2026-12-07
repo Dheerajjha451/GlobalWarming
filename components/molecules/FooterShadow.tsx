@@ -10,10 +10,12 @@ export function FooterShadow() {
     const layer = layerRef.current;
     const trigger = triggerRef.current;
     if (!layer || !trigger) return;
-    const observer = new IntersectionObserver(entries => {
+    const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.target === trigger && entry.isIntersecting) layer.dataset.sunset = 'playing';
-        if (entry.target === layer && !entry.isIntersecting) delete layer.dataset.sunset;
+        if (entry.target === trigger && entry.isIntersecting)
+          layer.dataset.sunset = "playing";
+        if (entry.target === layer && !entry.isIntersecting)
+          delete layer.dataset.sunset;
       }
     });
     // Wait for the hillside to enter view, even when the mobile links fill most of the screen.
@@ -21,10 +23,12 @@ export function FooterShadow() {
     observer.observe(trigger);
     return () => observer.disconnect();
   }, []);
-  return <div className="valley-evening" ref={layerRef} aria-hidden="true">
-    <span ref={triggerRef} className="sunset-trigger" />
-    <div className="dusk-landscape" />
-    <div className="hillside-shadow" />
-    <Daylight />
-  </div>;
+  return (
+    <div className="valley-evening" ref={layerRef} aria-hidden="true">
+      <span ref={triggerRef} className="sunset-trigger" />
+      <div className="dusk-landscape" />
+      <div className="hillside-shadow" />
+      <Daylight />
+    </div>
+  );
 }

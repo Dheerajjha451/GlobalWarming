@@ -6,5 +6,16 @@ import { ClimateFuture } from "@/components/organisms/ClimateFuture";
 import { Footer } from "@/components/organisms/Footer";
 
 export default function Home() {
-  return <><Header/><main><Hero/><Story/><Evidence/><ClimateFuture/><Footer/></main></>;
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Story />
+        <Evidence />
+        <ClimateFuture />
+        <Footer />
+      </main>
+    </>
+  );
 }

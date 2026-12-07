@@ -1,6 +1,9 @@
 "use client";
 
-import { shouldReduceMotion, subscribeMotionPreference } from "@/lib/motion-preference";
+import {
+  shouldReduceMotion,
+  subscribeMotionPreference,
+} from "@/lib/motion-preference";
 
 import {
   useEffect,
@@ -10,7 +13,10 @@ import {
   type ReactNode,
 } from "react";
 
-const canvasDimensionLimits = new WeakMap<WebGLRenderingContext | WebGL2RenderingContext, number>();
+const canvasDimensionLimits = new WeakMap<
+  WebGLRenderingContext | WebGL2RenderingContext,
+  number
+>();
 
 function getCanvasPixelRatio(
   element: HTMLElement,
@@ -72,7 +78,11 @@ function createCanvasResizeObserver(onResize: () => void) {
 }
 
 type HtmlInCanvasContext = CanvasRenderingContext2D & {
-  drawElementImage: (element: Element, x: number, y: number) => DOMMatrix | void;
+  drawElementImage: (
+    element: Element,
+    x: number,
+    y: number,
+  ) => DOMMatrix | void;
 };
 
 type HtmlInCanvasElement = HTMLCanvasElement & {
@@ -84,9 +94,11 @@ type HtmlInCanvasElement = HTMLCanvasElement & {
 
 function isHtmlInCanvasBlocked(): boolean {
   if (typeof navigator === "undefined") return false;
-  const platform = (navigator as Navigator & {
-    userAgentData?: { platform?: string };
-  }).userAgentData?.platform;
+  const platform = (
+    navigator as Navigator & {
+      userAgentData?: { platform?: string };
+    }
+  ).userAgentData?.platform;
   return platform === "Android" || /Android/i.test(navigator.userAgent);
 }
 
@@ -140,7 +152,11 @@ function drawHtmlInCanvas(
       context.fillRect(0, 0, source.width, source.height);
     }
   }
-  const transform = (context as HtmlInCanvasContext).drawElementImage(content, 0, 0);
+  const transform = (context as HtmlInCanvasContext).drawElementImage(
+    content,
+    0,
+    0,
+  );
   const canvas = source as HtmlInCanvasElement;
   if (transform && typeof canvas.updateElementGeometry === "function") {
     canvas.updateElementGeometry(content, { canvasTransform: transform });
@@ -221,7 +237,14 @@ const DEFAULTS: Required<BlazeOptions> = {
   stir: 0.5,
 };
 
-const FIRE_RAMP = ["#1a0400", "#7a1404", "#d9480f", "#ff8a2a", "#ffd27a", "#fff6e0"];
+const FIRE_RAMP = [
+  "#1a0400",
+  "#7a1404",
+  "#d9480f",
+  "#ff8a2a",
+  "#ffd27a",
+  "#fff6e0",
+];
 const MAX_PARTICLES = 1400;
 const STRIDE = 8;
 const GLOW_SCALE = 0.4;
@@ -568,9 +591,15 @@ function toOklab([r, g, b]: Rgb): Rgb {
   const lr = toLinear(r);
   const lg = toLinear(g);
   const lb = toLinear(b);
-  const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
-  const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
-  const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+  const l = Math.cbrt(
+    0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb,
+  );
+  const m = Math.cbrt(
+    0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb,
+  );
+  const s = Math.cbrt(
+    0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb,
+  );
   return [
     0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
     1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
@@ -615,7 +644,12 @@ export function buildBlazeRamp(colors: string[], size = 256): Uint8Array {
   return data;
 }
 
-export function blazeHotspot(x: number, t: number, scale: number, seed: number) {
+export function blazeHotspot(
+  x: number,
+  t: number,
+  scale: number,
+  seed: number,
+) {
   const u = x / (320 * scale);
   const v =
     0.5 +
@@ -762,7 +796,8 @@ function initializeBlaze(
     gl!.attachShader(program, fragmentShader);
     gl!.linkProgram(program);
     if (!gl!.getProgramParameter(program, gl!.LINK_STATUS)) {
-      const message = gl!.getProgramInfoLog(program) || "Unknown program link error";
+      const message =
+        gl!.getProgramInfoLog(program) || "Unknown program link error";
       gl!.deleteProgram(program);
       throw new Error(message);
     }
@@ -964,8 +999,14 @@ function initializeBlaze(
       for (const target of fieldTargets) {
         sizeTarget(
           target,
-          Math.min(256, Math.max(1, Math.ceil(output.clientWidth / FIELD_CELL))),
-          Math.min(256, Math.max(1, Math.ceil(output.clientHeight / FIELD_CELL))),
+          Math.min(
+            256,
+            Math.max(1, Math.ceil(output.clientWidth / FIELD_CELL)),
+          ),
+          Math.min(
+            256,
+            Math.max(1, Math.ceil(output.clientHeight / FIELD_CELL)),
+          ),
         );
       }
     }
@@ -1041,13 +1082,17 @@ function initializeBlaze(
     if (x0 === undefined) {
       for (let tries = 0; tries < 6; tries++) {
         x = Math.random() * width;
-        if (Math.random() < 0.15 + 0.85 * blazeHotspot(x, elapsed, scale(), seed)) {
+        if (
+          Math.random() <
+          0.15 + 0.85 * blazeHotspot(x, elapsed, scale(), seed)
+        ) {
           break;
         }
       }
     }
     const y =
-      y0 ?? (Math.random() < 0.6 ? -Math.random() * 12 : Math.random() * zone * 0.3);
+      y0 ??
+      (Math.random() < 0.6 ? -Math.random() * 12 : Math.random() * zone * 0.3);
     const depth = clamp(config.depth, 0, 1);
     const near = depth * 0.08;
     const far = 0.1 + depth * 0.3;
@@ -1081,9 +1126,7 @@ function initializeBlaze(
   }
 
   function potential(x: number, y: number, t: number) {
-    return (
-      noise(x, y) + 0.5 * noise(x * 2.03 + 5.3 + t * 0.11, y * 2.03 - 1.7)
-    );
+    return noise(x, y) + 0.5 * noise(x * 2.03 + 5.3 + t * 0.11, y * 2.03 - 1.7);
   }
 
   const flow = { x: 0, y: 0 };
@@ -1149,7 +1192,9 @@ function initializeBlaze(
       const parallax = 0.55 + 0.8 * pdepth[i];
       sampleFlow(x, y, elapsed);
       const flutter =
-        Math.sin(elapsed * (1.3 + 1.7 * pphase[i]) + pphase[i] * 31) * 42 * (0.4 + heat);
+        Math.sin(elapsed * (1.3 + 1.7 * pphase[i]) + pphase[i] * 31) *
+        42 *
+        (0.4 + heat);
       const tx = (flow.x * swirl + flutter) * parallax;
       const ty = (rise * (0.35 + 0.75 * heat) + flow.y * swirl) * parallax;
       pvx[i] += (tx - pvx[i]) * ease;
@@ -1199,7 +1244,12 @@ function initializeBlaze(
       instances[o + 2] = pvx[i];
       instances[o + 3] = pvy[i];
       instances[o + 4] =
-        1.6 * size * psize[i] * (0.55 + 0.6 * z) * (1 + blur * 4) * (0.65 + 0.35 * heat);
+        1.6 *
+        size *
+        psize[i] *
+        (0.55 + 0.6 * z) *
+        (1 + blur * 4) *
+        (0.65 + 0.35 * heat);
       instances[o + 5] = blur;
       instances[o + 6] = heat;
       instances[o + 7] = alpha;
@@ -1216,7 +1266,14 @@ function initializeBlaze(
     if (!pageMode() || !contentDirty) return;
     contentDirty = false;
     gl!.bindTexture(gl!.TEXTURE_2D, contentTexture);
-    gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGBA, gl!.RGBA, gl!.UNSIGNED_BYTE, source!);
+    gl!.texImage2D(
+      gl!.TEXTURE_2D,
+      0,
+      gl!.RGBA,
+      gl!.RGBA,
+      gl!.UNSIGNED_BYTE,
+      source!,
+    );
   }
 
   function render() {
@@ -1239,7 +1296,13 @@ function initializeBlaze(
       gl!.uniform1f(u.uDt, fieldDt);
       gl!.uniform1f(u.uDrift, riseSpeed() * 0.55);
       gl!.uniform4f(u.uSegment, splat.fromX, splat.fromY, splat.toX, splat.toY);
-      gl!.uniform4f(u.uSplat, splat.vx, splat.vy, STIR_RADIUS * scale() ** 0.5, splat.amount);
+      gl!.uniform4f(
+        u.uSplat,
+        splat.vx,
+        splat.vy,
+        STIR_RADIUS * scale() ** 0.5,
+        splat.amount,
+      );
       gl!.bindFramebuffer(gl!.FRAMEBUFFER, to.framebuffer);
       gl!.viewport(0, 0, to.width, to.height);
       gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4);
@@ -1277,7 +1340,13 @@ function initializeBlaze(
     if (instanceCount > 0) {
       gl!.bindVertexArray(sparkVao);
       gl!.bindBuffer(gl!.ARRAY_BUFFER, instanceBuffer);
-      gl!.bufferSubData(gl!.ARRAY_BUFFER, 0, instances, 0, instanceCount * STRIDE);
+      gl!.bufferSubData(
+        gl!.ARRAY_BUFFER,
+        0,
+        instances,
+        0,
+        instanceCount * STRIDE,
+      );
       gl!.useProgram(sparkPass.program);
       u = sparkPass.uniforms;
       gl!.activeTexture(gl!.TEXTURE0);
@@ -1478,7 +1547,10 @@ function initializeBlaze(
       for (const [key, value] of Object.entries(next)) {
         const prev = config[key as keyof typeof config];
         if (Array.isArray(value) && Array.isArray(prev)) {
-          if (value.length !== prev.length || value.some((item, i) => item !== prev[i])) {
+          if (
+            value.length !== prev.length ||
+            value.some((item, i) => item !== prev[i])
+          ) {
             changed = true;
             break;
           }
@@ -1511,7 +1583,10 @@ function initializeBlaze(
       schemeQuery.removeEventListener("change", onThemeShift);
       unsubscribeMotion();
       window.removeEventListener("pointermove", onPointerMove);
-      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
+      document.documentElement.removeEventListener(
+        "pointerleave",
+        onPointerLeave,
+      );
       for (const target of [glowTarget, sparkTarget, ...fieldTargets]) {
         gl!.deleteTexture(target.texture);
         gl!.deleteFramebuffer(target.framebuffer);
@@ -1651,6 +1726,5 @@ export function Blaze({
     </div>
   );
 }
-
 
 export default Blaze;

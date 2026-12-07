@@ -8,7 +8,10 @@ import {
   type ReactNode,
 } from "react";
 
-const canvasDimensionLimits = new WeakMap<WebGLRenderingContext | WebGL2RenderingContext, number>();
+const canvasDimensionLimits = new WeakMap<
+  WebGLRenderingContext | WebGL2RenderingContext,
+  number
+>();
 
 function getCanvasPixelRatio(
   element: HTMLElement,
@@ -70,7 +73,11 @@ function createCanvasResizeObserver(onResize: () => void) {
 }
 
 type HtmlInCanvasContext = CanvasRenderingContext2D & {
-  drawElementImage: (element: Element, x: number, y: number) => DOMMatrix | void;
+  drawElementImage: (
+    element: Element,
+    x: number,
+    y: number,
+  ) => DOMMatrix | void;
 };
 
 type HtmlInCanvasElement = HTMLCanvasElement & {
@@ -82,9 +89,11 @@ type HtmlInCanvasElement = HTMLCanvasElement & {
 
 function isHtmlInCanvasBlocked(): boolean {
   if (typeof navigator === "undefined") return false;
-  const platform = (navigator as Navigator & {
-    userAgentData?: { platform?: string };
-  }).userAgentData?.platform;
+  const platform = (
+    navigator as Navigator & {
+      userAgentData?: { platform?: string };
+    }
+  ).userAgentData?.platform;
   return platform === "Android" || /Android/i.test(navigator.userAgent);
 }
 
@@ -138,7 +147,11 @@ function drawHtmlInCanvas(
       context.fillRect(0, 0, source.width, source.height);
     }
   }
-  const transform = (context as HtmlInCanvasContext).drawElementImage(content, 0, 0);
+  const transform = (context as HtmlInCanvasContext).drawElementImage(
+    content,
+    0,
+    0,
+  );
   const canvas = source as HtmlInCanvasElement;
   if (transform && typeof canvas.updateElementGeometry === "function") {
     canvas.updateElementGeometry(content, { canvasTransform: transform });
@@ -704,7 +717,8 @@ export function createBubble(
     const unit = Math.min(output.clientWidth, output.clientHeight) / 2;
     const base = Math.max(config.size, 4) / (unit * beads);
     let swell = 0;
-    for (let i = 0; i < beads; i++) swell += Math.exp(blend * base * (beads - i));
+    for (let i = 0; i < beads; i++)
+      swell += Math.exp(blend * base * (beads - i));
     return (Math.log(swell) / blend) * unit;
   }
 
@@ -881,10 +895,14 @@ export function createBubble(
       const height = output.clientHeight;
       targetX =
         width *
-        (0.5 + 0.3 * Math.sin(driftTime * 0.9 + 1.3) + 0.08 * Math.sin(driftTime * 2.3));
+        (0.5 +
+          0.3 * Math.sin(driftTime * 0.9 + 1.3) +
+          0.08 * Math.sin(driftTime * 2.3));
       targetY =
         height *
-        (0.5 + 0.26 * Math.cos(driftTime * 0.7) + 0.08 * Math.sin(driftTime * 1.9 + 0.5));
+        (0.5 +
+          0.26 * Math.cos(driftTime * 0.7) +
+          0.08 * Math.sin(driftTime * 1.9 + 0.5));
       if (!shown) {
         headX = targetX;
         headY = targetY;
@@ -926,7 +944,8 @@ export function createBubble(
       presence += (presenceTarget - presence) * kScale;
       presenceVelocity = 0;
     }
-    if (presence < 0.004 && presenceTarget === 0 && !pointerInside) shown = false;
+    if (presence < 0.004 && presenceTarget === 0 && !pointerInside)
+      shown = false;
 
     if (wobble > 0 && delta > 0) {
       const velocityX = (headX - previousX) / delta;
@@ -998,7 +1017,11 @@ export function createBubble(
         delta;
       mass = Math.max(mass + massVelocity * delta, 0);
     }
-    if (!spraying && Math.abs(1 - mass) < 0.002 && Math.abs(massVelocity) < 0.01) {
+    if (
+      !spraying &&
+      Math.abs(1 - mass) < 0.002 &&
+      Math.abs(massVelocity) < 0.01
+    ) {
       mass = 1;
       massVelocity = 0;
     }
@@ -1312,6 +1335,5 @@ export function Bubble({
     </div>
   );
 }
-
 
 export default Bubble;

@@ -17,18 +17,28 @@ export function StoryThread({ children }: { children: ReactNode }) {
     const pins = Array.from(wall.querySelectorAll<HTMLElement>(".wall-nail"));
     const measure = () => {
       const bounds = wall.getBoundingClientRect();
-      const points = pins.map(pin => {
+      const points = pins.map((pin) => {
         const rect = pin.getBoundingClientRect();
-        return { x: rect.left + rect.width / 2 - bounds.left, y: rect.top + rect.height / 2 - bounds.top };
+        return {
+          x: rect.left + rect.width / 2 - bounds.left,
+          y: rect.top + rect.height / 2 - bounds.top,
+        };
       });
-      setSections(buildStoryRope(points, matchMedia("(max-width: 800px)").matches));
+      setSections(
+        buildStoryRope(points, matchMedia("(max-width: 800px)").matches),
+      );
     };
     const observer = new ResizeObserver(measure);
     observer.observe(wall);
-    wall.querySelectorAll("article, .story-chapter-image").forEach(node => observer.observe(node));
+    wall
+      .querySelectorAll("article, .story-chapter-image")
+      .forEach((node) => observer.observe(node));
     window.addEventListener("resize", measure);
     measure();
-    return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -45,25 +55,42 @@ export function StoryThread({ children }: { children: ReactNode }) {
     let frame = 0;
     const draw = () => {
       frame = 0;
-      const cursor = window.innerHeight * 0.64 - wall.getBoundingClientRect().top;
+      const cursor =
+        window.innerHeight * 0.64 - wall.getBoundingClientRect().top;
       sections.forEach((section, i) => {
-        const progress = reduced ? 1 : ropeProgress(cursor, section.start, section.end);
+        const progress = reduced
+          ? 1
+          : ropeProgress(cursor, section.start, section.end);
         const guide = guides[i];
-        if (progress !== previous[i] && guide?.length && section.waveAmplitude) {
-          paths[i].setAttribute("d", extendingRopePath(guide, section.waveAmplitude, progress));
+        if (
+          progress !== previous[i] &&
+          guide?.length &&
+          section.waveAmplitude
+        ) {
+          paths[i].setAttribute(
+            "d",
+            extendingRopePath(guide, section.waveAmplitude, progress),
+          );
         }
         previous[i] = progress;
         paths[i].style.strokeDashoffset = String(1 - progress);
         paths[i].style.visibility = progress === 0 ? "hidden" : "visible";
         if (section.nailIndex === undefined) return;
         const photo = photos[section.nailIndex];
-        const stage = pinStage(reduced ? section.end : cursor, section.start, photo.dataset.pinStage);
+        const stage = pinStage(
+          reduced ? section.end : cursor,
+          section.start,
+          photo.dataset.pinStage,
+        );
         if (photo.dataset.pinStage !== stage) photo.dataset.pinStage = stage;
       });
     };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
     draw();
-    if (!reduced) window.addEventListener("scroll", schedule, { passive: true });
+    if (!reduced)
+      window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(frame);
@@ -72,10 +99,20 @@ export function StoryThread({ children }: { children: ReactNode }) {
     };
   }, [sections, reduced]);
 
-  return <div className="story-thread" ref={containerRef}>
-    <svg className="measured-rope" aria-hidden="true">
-      {sections.map((section, i) => <path key={i} d={section.path} pathLength="1" strokeDasharray="1" strokeDashoffset="1" />)}
-    </svg>
-    {children}
-  </div>;
+  return (
+    <div className="story-thread" ref={containerRef}>
+      <svg className="measured-rope" aria-hidden="true">
+        {sections.map((section, i) => (
+          <path
+            key={i}
+            d={section.path}
+            pathLength="1"
+            strokeDasharray="1"
+            strokeDashoffset="1"
+          />
+        ))}
+      </svg>
+      {children}
+    </div>
+  );
 }
